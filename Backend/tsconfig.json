@@ -1,0 +1,46 @@
+{
+  // Visit https://aka.ms/tsconfig to read more about this file
+  "compilerOptions": {
+    // File Layout
+    "rootDir": "./src", //it tells us which ts file shoudl be compiled ,Tells TypeScript where your source code lives.
+    "outDir": "./dist", // it tells us where should the compiled js file go , Tells TypeScript where to put the compiled JavaScript files
+
+    // Environment Settings
+    // See also https://aka.ms/tsconfig/module
+    "module": "nodenext", // what module system should be used
+    "target": "ES2022", // what js version should be generatedd 
+    "types": ["node"],
+    // For nodejs:
+    // "lib": ["esnext"],
+    // "types": ["node"],
+    // and npm install -D @types/node
+
+    // Other Outputs
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+
+    // Stricter Typechecking Options
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+
+    // Style Options
+    // "noImplicitReturns": true,
+    // "noImplicitOverride": true,
+    // "noUnusedLocals": true,
+    // "noUnusedParameters": true,
+    // "noFallthroughCasesInSwitch": true,
+    // "noPropertyAccessFromIndexSignature": true,
+
+    // Recommended Options
+    "strict": true, //This enables a collection of stricter type-checking rules.
+    "isolatedModules": true,
+    "noUncheckedSideEffectImports": true,
+    "moduleDetection": "force",
+    "skipLibCheck": true,
+    // "verbatimModuleSyntax": true,
+    "esModuleInterop": true
+  },
+    "include": ["src"], //include tells TypeScript which source files to include.
+  "exclude": ["node_modules", "dist"] //exclude helps prevent certain directories from being discovered through the include pattern.
+}
