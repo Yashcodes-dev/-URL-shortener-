@@ -1,6 +1,7 @@
 import express , { Express, Request, Response, RequestHandler } from "express";
 import cors from "cors";
-;
+import { errorHandler } from "./middlewares/error.middleware.js";
+
 
 const app : Express = express();
 
@@ -11,9 +12,9 @@ app.use(
   })
 );
 
-// app.use(express.json({ limit: "16kb" }));
-// app.use(express.urlencoded({ extended: true, limit: "16kb" }));
-// app.use(express.static("public"));
+app.use(express.json({limit: "16kb"}))
+app.use(express.urlencoded({extended: true, limit: "16kb"}))
+app.use(express.static("public"))
 
 // Basic endpoints 
 app.get("/", (req:Request, res : Response) => {
@@ -24,7 +25,6 @@ app.get("/", (req:Request, res : Response) => {
 })
 
 // Global error handler (keep after all routes)
-// app.use(errorHandler);
+app.use(errorHandler); 
 
-// export { app };
 export default app;
