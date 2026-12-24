@@ -1,6 +1,7 @@
 import express , { Express, Request, Response, RequestHandler } from "express";
 import cors from "cors";
 import { errorHandler } from "./middlewares/error.middleware.js";
+import urlRouter from "./routes/url.routes.js";
 
 
 const app : Express = express();
@@ -23,6 +24,9 @@ app.get("/", (req:Request, res : Response) => {
     message: "Passed"
   })
 })
+
+
+app.use("/", urlRouter)
 
 // Global error handler (keep after all routes)
 app.use(errorHandler); 
