@@ -6,7 +6,7 @@ const connectDB = async (): Promise<void> => {
     if (!mongoUri) {
       throw new Error("MONGODB_URI environment variable is not set");
     }
-
+ 
     const connectionInstance = await mongoose.connect(mongoUri);
     console.log(
       `MongoDB connected successfully!`
